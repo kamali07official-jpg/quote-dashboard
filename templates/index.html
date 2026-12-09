@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#FFD23F"/>
+          <path d="M9 21c0-4 1.6-7 5-8.5v2.2C12.3 15.6 12 17 12 18h3v5H9v-2zm9 0c0-4 1.6-7 5-8.5v2.2c-1.7.9-2 2.3-2 3.3h3v5h-6v-2z" fill="#1B1B4B"/>
+        </svg>
+        <span>Quote Hub</span>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="all">All quotes <b id="navAll">0</b></button>
+        <button class="nav-item" data-view="fav">Saved favorites <b id="navFav">0</b></button>
+      </nav>
+      <div class="rail-note">
+        <p>Each quote you generate is fetched live from an external API and logged in your local database.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1>Your quote desk</h1>
+          <p class="sub" id="greeting">Generate a quote to start your history.</p>
+        </div>
+        <button class="btn-primary" id="generateBtn">
+          <span class="spin" hidden></span>
+          <span class="label">Generate new quote</span>
+        </button>
+      </header>
+
+      <section class="grid">
+        <article class="hero" id="hero">
+          <div class="hero-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote id="quoteText" class="placeholder">Press the yellow button and a fresh quote will land here.</blockquote>
+          <div class="hero-foot">
+            <div class="who">
+              <span class="avatar" id="avatar">?</span>
+              <div>
+                <strong id="quoteAuthor">Author appears here</strong>
+                <small id="quoteSource">Waiting for first request</small>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button class="chip" id="copyBtn" disabled>Copy</button>
+              <button class="chip" id="favBtn" disabled>Save favorite</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="stats">
+          <div class="stat tone-mint"><span>Quotes viewed</span><strong id="sTotal">0</strong></div>
+          <div class="stat tone-sky"><span>Different authors</span><strong id="sAuthors">0</strong></div>
+          <div class="stat tone-rose"><span>Favorites</span><strong id="sFavs">0</strong></div>
+          <div class="stat wide">
+            <span>Most seen author</span>
+            <strong class="small" id="sTop">None yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="duo">
+        <div class="panel">
+          <div class="panel-head"><h2>Add your own quote</h2><span class="muted">Saved with your author name</span></div>
+          <form id="customForm" class="form" autocomplete="off">
+            <label for="cText">Quote</label>
+            <textarea id="cText" rows="3" maxlength="400" placeholder="Type the quote here"></textarea>
+            <label for="cAuthor">Author name</label>
+            <input id="cAuthor" type="text" maxlength="60" placeholder="Your name or any author">
+            <div class="form-foot">
+              <span class="muted" id="cCount">0 / 400</span>
+              <button type="submit" class="chip solid">Add quote</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Browse by author</h2><span class="muted">Type a name or tap one</span></div>
+          <div class="author-search">
+            <input id="authorInput" type="text" placeholder="Type an author name" aria-label="Filter by author">
+            <button class="chip" id="authorClear">Show all</button>
+          </div>
+          <div class="author-chips" id="authorChips"></div>
+        </div>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Last 7 days</h2>
+          <span class="muted">Quotes generated per day</span>
+        </div>
+        <div class="bars" id="bars"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head wrap">
+          <h2 id="historyTitle">Recently viewed</h2>
+          <div class="tools">
+            <input type="search" id="search" placeholder="Search quote or author" aria-label="Search history">
+            <button class="chip danger" id="clearBtn">Clear history</button>
+          </div>
+        </div>
+        <ul class="history" id="history"></ul>
+        <div class="pager">
+          <button class="chip" id="prev">Previous</button>
+          <span id="pageInfo" class="muted">Page 1 of 1</span>
+          <button class="chip" id="next">Next</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
